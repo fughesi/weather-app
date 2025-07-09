@@ -1,3 +1,5 @@
+@import url("./fonts.css");
+
 :root {
   color-scheme: light dark;
 
@@ -16,22 +18,23 @@
   --text: oklch(0.95 0 0);
   --text-muted: oklch(from var(--text) calc(l - 0.4) c h);
 
-  --alert: oklch(0.3 0.4 0);
+  --alert: oklch(0.8 0.4 60);
   --success: oklch(0.5 0.4 240);
 
   --border: oklch(0.3 0 0);
   --border-card: solid 1px var(--border);
-  --highlight: oklch(0.6 0 0);
 
   --gradient: linear-gradient(0deg, var(--bg) 95%, var(--bg-light));
 
   --shadow: 0px 2px 2px oklch(0 0 0 / 0.07), 0px 4px 4px oklch(0 0 0 / 0.15);
+  --shadow-inset:
+    inset 0px 2px 5px oklch(from var(--primary) l c h / 0.7),
+    inset 0px 4px 9px oklch(from var(--primary) l c h / 0.15);
 
   &:has([value="light"]:checked) {
     color-scheme: light;
 
     --bg-dark: oklch(from var(--bg) calc(l - 0.05) c h);
-    /* --bg: oklch(0.95 0 0); */
     --bg: oklch(0.95 0.005 250);
     --bg-light: oklch(from var(--bg) calc(l + 0.05) c h);
 
@@ -39,7 +42,6 @@
     --text-muted: oklch(from var(--text) calc(l + 0.4) c h);
 
     --gradient: linear-gradient(0deg, var(--bg) 95%, var(--bg-light));
-    --highlight: hsl(0, 0%, 100%);
   }
 }
 
@@ -50,9 +52,22 @@
 }
 
 body {
+  font-family: Monotone, sans-serif;
+  font-size: 3rem;
   min-height: 100vh;
   width: 100vw;
   display: grid;
   place-content: center;
   background-color: var(--bg-dark);
+}
+
+input,
+button,
+select {
+  font: inherit;
+}
+
+button {
+  user-select: none;
+  outline: none;
 }

@@ -1,1 +1,42 @@
 @import url("./defaults.css");
+
+header {
+}
+
+main {
+  #form {
+    input {
+      background-color: var(--text-muted);
+      box-shadow: var(--shadow-inset);
+    }
+  }
+
+  #message {
+    color: var(--alert);
+    font-size: 2rem;
+  }
+
+  #light {
+    position: fixed;
+    inset: auto 2rem 2rem auto;
+
+    width: 3rem;
+    aspect-ratio: 1/1;
+
+    cursor: pointer;
+
+    accent-color: var(--alert);
+
+    &::before {
+      content: "LITE";
+      user-select: none;
+      position: absolute;
+      rotate: 90deg;
+      transform: translate(0%, -90%);
+      color: var(--alert);
+    }
+  }
+}
+
+footer {
+}

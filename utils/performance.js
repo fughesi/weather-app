@@ -40,10 +40,9 @@ function performance() {
           )
             .then((res) => res.json())
             .then((data) => {
-              console.log(data);
               return (weatherCard.innerHTML = `
                   <figure>
-                    <img src="#" alt="#" />
+                    <img src="../media/thunderstorms.svg" alt="thunderstorms" />
                     <figcaption>things</figcaption>
                   </figure>
                   <div>
@@ -59,6 +58,7 @@ function performance() {
             });
         } else {
           message.textContent = `No data found for the entry ${city.value} in ${state.value}, please check the spelling and try again`;
+          weatherCard.textContent = "";
         }
       });
     },

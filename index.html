@@ -3,40 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="./media/showers.svg" type="image/x-icon" />
     <link rel="stylesheet" href="style.css" />
     <script src="main.js" type="module" defer></script>
     <title>Weather App</title>
   </head>
   <body>
     <header>This is the awesome weather app</header>
-    <img src="./media/thunderstorms.svg" width="400" />
+    <main>
+      <img src="./media/thunderstorms.svg" width="400" />
 
-    <form id="form">
-      <label>
-        Enter the city name to get the weather
-        <input type="text" name="city" id="city" min="3" required />
-      </label>
+      <form id="form">
+        <div>
+          <label>
+            Enter the city name to get the weather
+            <input type="text" name="city" id="city" min="3" required />
+          </label>
+        </div>
 
-      <label>
-        select the state
-        <select name="state" id="state"></select>
-      </label>
+        <div>
+          <label>
+            select the state
+            <select name="state" id="state"></select>
+          </label>
+        </div>
 
-      <label
-        >Submit
-        <input type="submit" />
-      </label>
-    </form>
+        <div>
+          <button>Get Weather</button>
+        </div>
+      </form>
 
-    <p id="message"></p>
+      <p id="message"></p>
 
-    <section>
-      <div id="weatherCard"></div>
-    </section>
+      <section>
+        <div id="weatherCard"></div>
+      </section>
 
-    <footer>
-      <label for="light">light mode</label>
-    </footer>
-    <input type="checkbox" name="light" id="light" value="light" />
+      <input type="checkbox" name="light" id="light" value="light" />
+    </main>
+    <footer></footer>
   </body>
 </html>

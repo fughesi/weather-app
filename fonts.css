@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "Arial-black";
+  src: url("./fonts/Arial\ Black.ttf");
+}
+
+@font-face {
+  font-family: "Monotone";
+  src: url("./fonts/Monotone.ttf");
+}
+
+@font-face {
+  font-family: "Steelfish";
+  src: url("./fonts/Steelfish\ Rg.otf");
+}
+
+@font-face {
+  font-family: "Oswald";
+  src: url("./fonts/oswald.regular.ttf");
+}
