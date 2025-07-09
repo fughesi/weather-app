@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" type="module" defer></script>
+    <title>Weather App</title>
+  </head>
+  <body>
+    <header>This is the awesome weather app</header>
+    <img src="./media/thunderstorms.svg" width="400" />
+
+    <form id="form">
+      <label>
+        Enter the city name to get the weather
+        <input type="text" name="city" id="city" min="3" required />
+      </label>
+
+      <label>
+        select the state
+        <select name="state" id="state"></select>
+      </label>
+
+      <label
+        >Submit
+        <input type="submit" />
+      </label>
+    </form>
+
+    <p id="message"></p>
+
+    <section>
+      <div id="weatherCard"></div>
+    </section>
+
+    <footer>
+      <label for="light">light mode</label>
+    </footer>
+    <input type="checkbox" name="light" id="light" value="light" />
+  </body>
+</html>

@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light dark;
+
+  --primary-desat: oklch(from var(--primary) l calc(c - 0.05) h);
+  --primary: oklch(0.5 0.17 250);
+  --primary-sat: oklch(from var(--primary) l calc(c + 0.1) h);
+
+  --secondary-dark: oklch(from var(--secondary) calc(l - 0.5) c h);
+  --secondary: oklch(1 0.4 120);
+  --secondary-light: oklch(from var(--secondary) calc(l + 0.5) c h);
+
+  --bg-dark: oklch(from var(--bg) calc(l - 0.1) c h);
+  --bg: oklch(0.38 0.04 240);
+  --bg-light: oklch(from var(--bg) calc(l + 0.1) c h);
+
+  --text: oklch(0.95 0 0);
+  --text-muted: oklch(from var(--text) calc(l - 0.4) c h);
+
+  --alert: oklch(0.3 0.4 0);
+  --success: oklch(0.5 0.4 240);
+
+  --border: oklch(0.3 0 0);
+  --border-card: solid 1px var(--border);
+  --highlight: oklch(0.6 0 0);
+
+  --gradient: linear-gradient(0deg, var(--bg) 95%, var(--bg-light));
+
+  --shadow: 0px 2px 2px oklch(0 0 0 / 0.07), 0px 4px 4px oklch(0 0 0 / 0.15);
+
+  &:has([value="light"]:checked) {
+    color-scheme: light;
+
+    --bg-dark: oklch(from var(--bg) calc(l - 0.05) c h);
+    /* --bg: oklch(0.95 0 0); */
+    --bg: oklch(0.95 0.005 250);
+    --bg-light: oklch(from var(--bg) calc(l + 0.05) c h);
+
+    --text: oklch(0.05 0 0);
+    --text-muted: oklch(from var(--text) calc(l + 0.4) c h);
+
+    --gradient: linear-gradient(0deg, var(--bg) 95%, var(--bg-light));
+    --highlight: hsl(0, 0%, 100%);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  width: 100vw;
+  display: grid;
+  place-content: center;
+  background-color: var(--bg-dark);
+}
