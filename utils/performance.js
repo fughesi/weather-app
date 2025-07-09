@@ -23,7 +23,41 @@ function performance() {
       }
     },
 
-    submitTheForm() {
+    getWindDirection(dir) {
+      if (dir < 25) {
+        return "North";
+      } else if (dir < 65) {
+        return "Northeast";
+      } else if (dir < 115) {
+        return "East";
+      } else if (dir < 160) {
+        return "Southeast";
+      } else if (dir < 210) {
+        return "South";
+      } else if (dir < 250) {
+        return "Southwest";
+      } else if (dir < 300) {
+        return "West";
+      } else if (dir < 340) {
+        return "Northwest";
+      } else {
+        return "North";
+      }
+    },
+
+    fahrenheit(temp) {
+      return ((parseInt(temp) - 273.15) * 1.8 + 32).toFixed(1);
+    },
+
+    unixTimeToLocal(time) {
+      return new Date(time * 1000).toLocaleTimeString();
+    },
+
+    speedToMPH(velocity) {
+      return (velocity * 2.236936).toFixed(1);
+    },
+
+    fetchTheWeather() {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
@@ -34,28 +68,38 @@ function performance() {
         );
 
         if (data.length) {
+          console.time();
           message.textContent = "";
           fetch(
             `${domain}data/2.5/weather?lat=${data[0].lat}&lon=${data[0].lon}&appid=${API}`,
           )
             .then((res) => res.json())
             .then((data) => {
+              const { name } = data;
+              const { temp, humidity, feels_like } = data.main;
+              const { all } = data.clouds;
+              const { description } = data.weather[0];
+              const { speed, deg, gust } = data.wind;
+              const { sunrise, sunset } = data.sys;
+
               return (weatherCard.innerHTML = `
                   <figure>
                     <img src="../media/thunderstorms.svg" alt="thunderstorms" />
-                    <figcaption>things</figcaption>
+                    <figcaption></figcaption>
                   </figure>
                   <div>
-                    <h2>${((parseInt(data.main.temp) - 273.15) * 1.8 + 32).toFixed(2)}<sup>o</sup> F</h2>
-                    <h2>Feels like temp ${((parseInt(data.main.temp) - 273.15) * 1.8 + 32).toFixed(2)}<sup>o</sup> F</h2>
-                    <p >${data.weather[0].description}</p>
-                    <p >${data.name}</p>
-                    <p >humidity at ${data.main.humidity}%</p>
-                    <p >${data.clouds.all}% cloud cover</p>
-                    <p > winds from ${data.wind.deg} at ${(data.wind.speed * 2.236936).toFixed(1)}mph with gusts up to ${(data.wind.gust * 2.236936).toFixed(1)}mph</p>
+                    <h2>${this.fahrenheit(temp)} <sup>o</sup>F</h2>
+                    <h2>Feels like temp ${this.fahrenheit(feels_like)} <sup>o</sup>F</h2>
+                    <p >${description}</p>
+                    <p >${name}</p>
+                    <p >Humidity at ${humidity}%</p>
+                    <p >${all}% cloud cover</p>
+                    <p>Sunrise will be at ${this.unixTimeToLocal(sunrise)}, and Sunset will be at ${this.unixTimeToLocal(sunset)}</p>
+                    <p > Winds coming out of the ${this.getWindDirection(deg)} at ${this.speedToMPH(speed)}mph ${gust ? `with gusts up to ${this.speedToMPH(gust)}mph` : ""}</p>
                   </div>
-        `);
+              `);
             });
+          console.timeEnd();
         } else {
           message.textContent = `No data found for the entry ${city.value} in ${state.value}, please check the spelling and try again`;
           weatherCard.textContent = "";

@@ -28,8 +28,8 @@
 
   --shadow: 0px 2px 2px oklch(0 0 0 / 0.07), 0px 4px 4px oklch(0 0 0 / 0.15);
   --shadow-inset:
-    inset 0px 2px 5px oklch(from var(--primary) l c h / 0.7),
-    inset 0px 4px 9px oklch(from var(--primary) l c h / 0.15);
+    inset 0px 2px 5px oklch(from var(--primary-light) l c h / -1.7),
+    inset 0px 4px 9px oklch(from var(--primary-light) l c h / 0.15);
 
   &:has([value="light"]:checked) {
     color-scheme: light;
@@ -52,6 +52,7 @@
 }
 
 body {
+  margin: 0;
   font-family: Monotone, sans-serif;
   font-size: 3rem;
   min-height: 100vh;
@@ -59,6 +60,8 @@ body {
   display: grid;
   place-content: center;
   background-color: var(--bg-dark);
+
+  height: 400vh;
 }
 
 input,
