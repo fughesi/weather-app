@@ -16,11 +16,56 @@ main {
     font-size: 2rem;
   }
 
+  #weatherCard {
+    & > div {
+      display: grid;
+
+      p {
+        color: var(--secondary);
+      }
+    }
+  }
+
+  #watchesWarnings {
+    h2 {
+      span {
+        font-family: Arial-black, sans-serif;
+        color: var(--alert);
+        border-bottom: double;
+      }
+    }
+
+    details {
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+
+      summary {
+        width: fit-content;
+        &::marker {
+          color: var(--alert);
+        }
+      }
+
+      p {
+        width: 30%;
+        font-family: Oswald, sans-serif;
+        font-size: 1.4rem;
+        color: var(--text-muted);
+      }
+    }
+
+    .noWatches {
+    }
+  }
+
   #light {
     position: fixed;
     inset: auto 2rem 2rem auto;
 
-    width: 3rem;
+    width: 2.75rem;
     aspect-ratio: 1/1;
 
     cursor: pointer;

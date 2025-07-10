@@ -19,3 +19,4 @@ console.log("%cProject by Steven Camillieri", "font-size:2rem; color: red;");
 // const f = document.addEventListener("scroll", () => {
 //   console.log(state.getBoundingClientRect());
 // });
+//

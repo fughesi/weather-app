@@ -2,6 +2,10 @@
 =========================
 WEATHER API URL 👇
 https://openweathermap.org/api
+
+
+WEATHER ALERTS API URL 👇
+https://api.weather.gov/
 =========================
  */
 
@@ -14,13 +18,6 @@ function performance() {
       return promise.then((res) => {
         return res.ok ? res.json() : res.status;
       });
-    },
-
-    formDataHandler(data = form) {
-      const formData = new FormData(data);
-      for (const [key, value] of formData) {
-        return value;
-      }
     },
 
     getWindDirection(dir) {
@@ -54,7 +51,7 @@ function performance() {
     },
 
     speedToMPH(velocity) {
-      return (velocity * 2.236936).toFixed(1);
+      return parseInt(velocity * 2.236936);
     },
 
     fetchTheWeather() {
@@ -68,7 +65,7 @@ function performance() {
         );
 
         if (data.length) {
-          console.time();
+          console.time("time to get weather");
           message.textContent = "";
           fetch(
             `${domain}data/2.5/weather?lat=${data[0].lat}&lon=${data[0].lon}&appid=${API}`,
@@ -76,7 +73,8 @@ function performance() {
             .then((res) => res.json())
             .then((data) => {
               const { name } = data;
-              const { temp, humidity, feels_like } = data.main;
+              const { temp, humidity, feels_like, temp_min, temp_max } =
+                data.main;
               const { all } = data.clouds;
               const { description } = data.weather[0];
               const { speed, deg, gust } = data.wind;
@@ -88,8 +86,9 @@ function performance() {
                     <figcaption></figcaption>
                   </figure>
                   <div>
-                    <h2>${this.fahrenheit(temp)} <sup>o</sup>F</h2>
-                    <h2>Feels like temp ${this.fahrenheit(feels_like)} <sup>o</sup>F</h2>
+                    <p>${this.fahrenheit(temp)} <sup>o</sup>F</p>
+                    <p>Feels like temp ${this.fahrenheit(feels_like)} <sup>o</sup>F</p>
+                    <p>hi ${this.fahrenheit(temp_max)} | lo ${this.fahrenheit(temp_min)}</p>
                     <p >${description}</p>
                     <p >${name}</p>
                     <p >Humidity at ${humidity}%</p>
@@ -99,12 +98,46 @@ function performance() {
                   </div>
               `);
             });
-          console.timeEnd();
+
+          this.getAllWatchesAndWarnings(state.value);
+          console.timeEnd("time to get weather");
         } else {
           message.textContent = `No data found for the entry ${city.value} in ${state.value}, please check the spelling and try again`;
           weatherCard.textContent = "";
         }
       });
+    },
+
+    getAllWatchesAndWarnings(location) {
+      let severeWeather;
+
+      fetch(
+        `https://api.weather.gov/alerts/active?status=actual&message_type=alert,update&area=${location}&severity=Extreme,Severe,Moderate`,
+      )
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.features.length) {
+            const { title, features } = data;
+
+            severeWeather = `<h2><span>${features.length}</span> ${title}</h2>`;
+            features
+              .map((i) => {
+                return (severeWeather += `
+                  <details>
+                    <summary>${i.properties.headline}</summary>
+                    <p>
+                      ${i.properties.description}
+                    </p>
+                  </details>
+                `);
+              })
+              .join(" ");
+          } else {
+            severeWeather = `<h6 class="noWatches">There are currently no watches, warnings or advisories issued for your state</h6>`;
+          }
+
+          watchesWarnings.innerHTML = severeWeather;
+        });
     },
 
     async getAllStateAbbreviations() {
