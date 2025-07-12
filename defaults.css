@@ -49,14 +49,14 @@
 *::before,
 *::after {
   box-sizing: border-box;
+
+  /* outline: 1px solid orange; */
 }
 
 body {
   margin: 0;
   font-family: Monotone, sans-serif;
   font-size: 3rem;
-  min-height: 100vh;
-  width: 100vw;
   display: grid;
   place-content: center;
   background-color: var(--bg-dark);
