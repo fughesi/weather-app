@@ -1,103 +1,119 @@
-@import url("./defaults.css");
+@import url("./css/fonts.css");
+@import url("./css/header.css");
+@import url("./css/main.css");
+@import url("./css/footer.css");
 
-header {
-}
+:root {
+  color-scheme: light dark;
 
-main {
-  #form {
-    input {
-      background-color: var(--text-muted);
-      box-shadow: var(--shadow-inset);
-    }
-  }
+  --primary-desat: oklch(from var(--primary) l calc(c - 0.05) h);
+  --primary: oklch(0.5 0.17 250);
+  --primary-sat: oklch(from var(--primary) l calc(c + 0.1) h);
 
-  #message {
-    color: var(--alert);
-    font-size: 2rem;
-  }
+  --secondary-dark: oklch(from var(--secondary) calc(l - 0.5) c h);
+  --secondary: darkolivegreen;
+  --secondary-light: oklch(from var(--secondary) calc(l + 0.5) c h);
 
-  #weatherCard {
-    & > div {
-      columns: 1 100%;
+  --bg-dark: oklch(from var(--bg) calc(l - 0.1) c h);
+  --bg: oklch(0.38 0.001 240);
+  --bg-light: oklch(from var(--bg) calc(l + 0.1) c h);
 
-      > p {
-        padding: 1rem;
-        margin: 1rem;
-        display: inline-block;
+  --text: oklch(0.95 0 0);
+  --text-muted: oklch(from var(--text) calc(l - 0.4) c h);
 
-        color: var(--secondary);
-        border-radius: 20px;
-        background-color: var(--text-muted);
-      }
-    }
-  }
+  --alert: oklch(0.8 0.4 60);
+  --success: oklch(0.5 0.4 240);
 
-  #watchesWarnings {
-    h2 {
-      span {
-        font-family: Arial-black, sans-serif;
-        color: var(--alert);
-        border-bottom: double;
-      }
-    }
+  --border: oklch(0.3 0 0);
+  --border-card: solid 1px var(--border);
 
-    .weather-statement-section {
-      margin: auto 2rem;
-      align-items: baseline;
+  --gradient: linear-gradient(0deg, var(--bg) 95%, var(--bg-light));
 
-      details {
-        padding-left: 3rem;
-        cursor: pointer;
+  --shadow: 0px 2px 2px oklch(0 0 0 / 0.07), 0px 4px 4px oklch(0 0 0 / 0.15);
+  --shadow-inset:
+    inset 0px 2px 5px oklch(from var(--primary-light) l c h / -1.7),
+    inset 0px 4px 9px oklch(from var(--primary-light) l c h / 0.15);
 
-        summary {
-          &::marker {
-            color: var(--alert);
-          }
-        }
+  &:has([value="light"]:checked) {
+    color-scheme: light;
 
-        .weather-statement {
-          max-width: 50%;
-          padding-left: 5rem;
+    --secondary: oklch(from darkolivegreen calc(l - 0.5) c h);
 
-          font-family: Oswald, sans-serif;
-          font-size: 1.4rem;
-          color: var(--text-muted);
-        }
-      }
-    }
+    --bg-dark: oklch(from var(--bg) calc(l - 0.05) c h);
+    --bg: oklch(0.95 0.005 250);
+    --bg-light: oklch(from var(--bg) calc(l + 0.05) c h);
 
-    .noWatches {
-    }
-  }
+    --text: oklch(0.05 0 0);
+    --text-muted: oklch(from var(--text) calc(l + 0.4) c h);
 
-  #light {
-    position: fixed;
-    inset: auto 2rem 2rem auto;
-    /* clip-path: circle(40%); */
-
-    width: 2.75rem;
-    aspect-ratio: 1/1;
-
-    cursor: pointer;
-
-    accent-color: var(--alert);
-
-    &::before {
-      content: "LITE";
-      user-select: none;
-      position: absolute;
-      rotate: 90deg;
-      transform: translate(0%, -90%);
-      color: var(--alert);
-    }
+    --gradient: linear-gradient(0deg, var(--bg) 95%, var(--bg-light));
   }
 }
 
-footer {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+
+  /* outline: 1px solid orange; */
+
+  /* animation: appear linear; */
+  /* animation-timeline: view(); */
+  /* animation-range: entry 0; */
 }
 
-@media (min-width: 650px) {
-  #weatherCard > div {
-    columns: 3 30%;
+body {
+  margin: 0;
+  font-family: Monotone, sans-serif;
+  font-size: 3rem;
+  color: var(--secondary);
+}
+
+input,
+button,
+select {
+  font: inherit;
+}
+
+ul {
+  padding: 0;
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--secondary);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.fade-in {
+  opacity: 1 !important;
+}
+
+.translate {
+  transform: translate(0, 0) !important;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
   }
 }

@@ -9,31 +9,48 @@
     <title>Weather App</title>
   </head>
   <body>
-    <header>This is the awesome weather app</header>
+    <header>
+      <p class="tagline">This is the awesome weather app</p>
+      <ul>
+        <li><a href="#">content</a></li>
+        <li><a href="#">stuff</a></li>
+        <li><a href="#">things</a></li>
+        <li><a href="#">blah</a></li>
+      </ul>
+    </header>
     <main>
-      <img src="./media/thunderstorms.svg" width="400" />
+      <section class="form-section">
+        <img src="./media/thunderstorms.svg" width="400" />
+        <form id="form">
+          <fieldset>
+            <legend>Local Wx data and Advisories</legend>
+            <div>
+              <label>
+                Enter the city
+                <input
+                  type="text"
+                  name="city"
+                  id="city"
+                  min="3"
+                  placeholder="name to get the weather..."
+                  required
+                />
+              </label>
+            </div>
+            <div>
+              <label>
+                Select the state
+                <select name="state" id="state"></select>
+              </label>
+            </div>
 
-      <form id="form">
-        <div>
-          <label>
-            Enter the city name to get the weather
-            <input type="text" name="city" id="city" min="3" required />
-          </label>
-        </div>
-
-        <div>
-          <label>
-            select the state
-            <select name="state" id="state"></select>
-          </label>
-        </div>
-
-        <div>
-          <button>Get Weather</button>
-        </div>
-      </form>
-
-      <p id="message"></p>
+            <div>
+              <button>Get Weather</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="message"></p>
+      </section>
 
       <section>
         <div id="weatherCard"></div>
@@ -42,6 +59,6 @@
 
       <input type="checkbox" name="light" id="light" value="light" />
     </main>
-    <footer></footer>
+    <footer>this is the footer</footer>
   </body>
 </html>

@@ -1,4 +1,5 @@
 import { handlers } from "./handlers.js";
+import { effects } from "./effects.js";
 
 /*
 =========================
@@ -42,22 +43,21 @@ function performance() {
                 const { sunrise, sunset } = data.sys;
 
                 return (weatherCard.innerHTML = `
-                  <figure>
-                    <img src="../media/thunderstorms.svg" alt="thunderstorms" />
-                    <figcaption></figcaption>
-                  </figure>
-                  <div>
-                    <p>Current Temp ${handlers().fahrenheit(temp)} <sup>o</sup>F</p>
-                    <p>Feels like temp ${handlers().fahrenheit(feels_like)} <sup>o</sup>F</p>
-                    <p>hi ${handlers().fahrenheit(temp_max)}  --  lo ${handlers().fahrenheit(temp_min)}</p>
-                    <p >${description}</p>
-                    <p >Station name: ${name}</p>
-                    <p >Humidity at ${humidity}%</p>
-                    <p >${all}% cloud cover</p>
-                    <p>Sunrise will be at ${handlers().unixTimeToLocal(sunrise)}, and Sunset will be at ${handlers().unixTimeToLocal(sunset)}</p>
-                    <p > Winds coming out of the ${handlers().getWindDirection(deg)} at ${handlers().speedToMPH(speed)}mph ${gust ? `with gusts up to ${handlers().speedToMPH(gust)}mph` : ""}</p>
-                  </div>
+                    <p >Weather Station Name: ${name}</p>
+                    <p class="temp">Current Temperature: <spa>${handlers().fahrenheit(temp)} <sup>o</sup>F</span></p>
+                    <p class="feels-like">Feels-like Temperature: <span>${handlers().fahrenheit(feels_like)} <sup>o</sup>F</span></p>
+                    <p class="hilo">High Temperature: <span>${handlers().fahrenheit(temp_max)}<sup>o</supF></span>  --  Low Temperature: <span>${handlers().fahrenheit(temp_min)}<sup>o</sup>F</span></p>
+                    <p class="description">${description}</p>
+                    <p class="humidity">Humidity: <span>${humidity}%</span></p>
+                    <p class="cloud-cover"><span>${all}%</span> Cloud Cover</p>
+                    <p class="sunrise">Sunrise: <span>${handlers().unixTimeToLocal(sunrise)}</span></p>
+                    <p class="sunset">Sunset: <span>${handlers().unixTimeToLocal(sunset)}</span></p>
+                    <p class="winds"> Winds coming out of the ${handlers().getWindDirection(deg)} at ${handlers().speedToMPH(speed)}mph ${gust ? `with gusts up to ${handlers().speedToMPH(gust)}mph` : ""}</p>
               `);
+              })
+              .then(() => {
+                handlers().addEffects("temp", "hilo", "cloud-cover");
+                // effects().observer("#form", "translate");
               });
 
             this.getAllWatchesAndWarnings(state.value);
@@ -83,13 +83,14 @@ function performance() {
           if (data.features.length) {
             const { title, features } = data;
 
-            severeWeather = `<h2><span>${features.length}</span> ${title}</h2> ︴ <button id="closeAll">close all</button>
+            severeWeather = `<h2><span>${features.length}</span> ${title}</h2> 
+            <button id="toggleDetails">Expand All</button>
               `;
             features
               .map((i) => {
                 return (severeWeather += `
                   <details>
-                    <summary>${i.properties.headline}</summary>
+                    <summary class="weather-statement-summary">${i.properties.headline}</summary>
                     <p class="weather-statement">
                       ${i.properties.description}
                     </p>
@@ -102,7 +103,8 @@ function performance() {
           }
 
           watchesWarnings.innerHTML = `<section class="weather-statement-section">${severeWeather}</section>`;
-        });
+        })
+        .then(() => handlers().toggleDetails("toggleDetails"));
     },
 
     async getAllStateAbbreviations() {

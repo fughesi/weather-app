@@ -1,0 +1,134 @@
+main {
+  max-width: 95%;
+  margin: auto;
+  height: 400rem;
+
+  z-index: 2;
+  position: relative;
+  margin-bottom: 20rem;
+
+  .form-section {
+    background-color: var(--bg-dark);
+
+    max-width: 70%;
+    margin-inline: auto;
+
+    #form {
+      transform: translateY(-40px);
+      transition: transform 3s;
+
+      fieldset {
+        max-width: min-content;
+
+        & > * {
+          margin-block-end: 1rem;
+        }
+
+        label {
+          white-space: nowrap;
+
+          input {
+            background-color: var(--text-muted);
+            box-shadow: var(--shadow-inset);
+
+            &::placeholder {
+              color: var(--text);
+              font-size: 2.75rem;
+              padding-inline: 0.25rem;
+            }
+          }
+        }
+      }
+
+      #message {
+        color: var(--alert);
+        font-size: 2rem;
+      }
+    }
+  }
+
+  #weatherCard {
+    transform: translateY(-40px);
+    transition: transform 3s;
+
+    columns: 300px 3;
+    column-gap: 2rem;
+
+    > p {
+      padding: 1rem;
+      margin: 1rem;
+      display: block;
+
+      color: var(--secondary);
+      border-radius: 20px;
+      outline: 2px solid var(--primary);
+    }
+  }
+
+  #watchesWarnings {
+    h2 {
+      span {
+        font-family: Arial-black, sans-serif;
+        color: var(--alert);
+        border-bottom: double;
+      }
+    }
+
+    .weather-statement-section {
+      margin: 4rem 2rem;
+      align-items: baseline;
+
+      h2 {
+        display: inline-block;
+      }
+
+      #toggleDetails {
+        margin-inline: 1.5rem;
+      }
+
+      details {
+        padding-left: 3rem;
+        cursor: pointer;
+
+        summary {
+          &::marker {
+            color: var(--alert);
+          }
+        }
+
+        .weather-statement {
+          max-width: 50%;
+          padding-left: 5rem;
+
+          font-family: Oswald, sans-serif;
+          font-size: 1.4rem;
+          color: var(--text-muted);
+        }
+      }
+    }
+
+    .noWatches {
+    }
+  }
+
+  #light {
+    position: fixed;
+    inset: auto 2rem 2rem auto;
+
+    width: 2.75rem;
+    aspect-ratio: 1/1;
+
+    cursor: pointer;
+
+    accent-color: var(--alert);
+
+    &::before {
+      content: "LITE";
+      user-select: none;
+      position: absolute;
+      rotate: 90deg;
+      transform: translate(0%, -90%);
+      color: var(--alert);
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { effects } from "./effects.js";
+
 function handlers() {
   return {
     getWindDirection(dir) {
@@ -34,11 +36,34 @@ function handlers() {
       return parseInt(velocity * 2.236936);
     },
 
-    // closeAll.addEventListener("click", () => {
-    //   document
-    //     .querySelectorAll("details")
-    //     .forEach((i) => i.removeAttribute("open"));
-    // });
+    addEffects() {
+      [...arguments].forEach((i, index) => {
+        effects().parallax(`.${i}`, 0.03 * index);
+      });
+    },
+
+    toggleDetails(elem) {
+      const element = document.getElementById(elem);
+      if (!element) return;
+
+      element.addEventListener("click", () => {
+        toggleDetails.textContent === "Expand All"
+          ? ((toggleDetails.textContent = "Close All"), this.expandAll())
+          : ((toggleDetails.textContent = "Expand All"), this.closeAll());
+      });
+    },
+
+    closeAll() {
+      document.querySelectorAll("details").forEach((i) => {
+        i.removeAttribute("open");
+      });
+    },
+
+    expandAll() {
+      document.querySelectorAll("details").forEach((i) => {
+        i.setAttribute("open", "");
+      });
+    },
   };
 }
 
