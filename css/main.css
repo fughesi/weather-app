@@ -8,41 +8,62 @@ main {
   margin-bottom: 20rem;
 
   .form-section {
+    margin-inline: auto;
     background-color: var(--bg-dark);
 
-    max-width: 70%;
-    margin-inline: auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
 
-    #form {
-      transform: translateY(-40px);
-      transition: transform 3s;
+    div:first-child {
+      padding: 2rem;
+      img {
+        float: inline-start;
+      }
+      p {
+        text-align: right;
+        color: var(--text-muted);
 
-      fieldset {
-        max-width: min-content;
-
-        & > * {
-          margin-block-end: 1rem;
+        span {
+          color: var(--text);
         }
+      }
+    }
 
-        label {
-          white-space: nowrap;
+    div:last-child {
+      #form {
+        transform: translateY(-40px);
+        transition: transform 3s;
 
-          input {
-            background-color: var(--text-muted);
-            box-shadow: var(--shadow-inset);
+        padding: 1rem;
 
-            &::placeholder {
-              color: var(--text);
-              font-size: 2.75rem;
-              padding-inline: 0.25rem;
+        fieldset {
+          max-width: min-content;
+
+          & > * {
+            margin-block-end: 1rem;
+          }
+
+          label {
+            white-space: nowrap;
+
+            input {
+              background-color: var(--text-muted);
+              box-shadow: var(--shadow-inset);
+
+              &::placeholder {
+                color: var(--text);
+                font-size: 2.75rem;
+                padding-inline: 0.25rem;
+              }
             }
           }
         }
-      }
 
-      #message {
-        color: var(--alert);
-        font-size: 2rem;
+        #message {
+          color: var(--alert);
+          font-size: 2rem;
+        }
       }
     }
   }
@@ -57,11 +78,16 @@ main {
     > p {
       padding: 1rem;
       margin: 1rem;
-      display: block;
 
       color: var(--secondary);
       border-radius: 20px;
       outline: 2px solid var(--primary);
+
+      img {
+        padding-right: 1rem;
+        float: left;
+        align-self: center;
+      }
     }
   }
 
@@ -122,12 +148,18 @@ main {
 
     accent-color: var(--alert);
 
+    &:checked::before {
+      content: " ";
+    }
+
     &::before {
-      content: "LITE";
+      content: "LIGHT";
+      font-size: 2.15rem;
       user-select: none;
       position: absolute;
-      rotate: 90deg;
-      transform: translate(0%, -90%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       color: var(--alert);
     }
   }

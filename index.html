@@ -20,36 +20,51 @@
     </header>
     <main>
       <section class="form-section">
-        <img src="./media/thunderstorms.svg" width="400" />
-        <form id="form">
-          <fieldset>
-            <legend>Local Wx data and Advisories</legend>
-            <div>
-              <label>
-                Enter the city
-                <input
-                  type="text"
-                  name="city"
-                  id="city"
-                  min="3"
-                  placeholder="name to get the weather..."
-                  required
-                />
-              </label>
-            </div>
-            <div>
-              <label>
-                Select the state
-                <select name="state" id="state"></select>
-              </label>
-            </div>
+        <div>
+          <img src="./media/thunderstorms.svg" width="400" />
+          <p>
+            Before you is an awesome and simple weather app that will fetch the
+            current conditions of the city and state combination that you enter.
+            Simply type the name of the city into the textbox to the right and
+            select the 2-letter state abbreviation from the dropdown menu, then
+            hit enter or click the "Get Weather" button. It's that easy! Once
+            initiated, this app will go get the data from the NWS and will even
+            fetch any Watches, Warnings or Advisories that the NWS has issued
+            for your state. We hope that you enjoy using our free and easy to
+            use <span>Awesome Weather App</span> and have a wonderful day
+          </p>
+        </div>
+        <div>
+          <form id="form">
+            <fieldset>
+              <legend>Local Wx data and Advisories</legend>
+              <div>
+                <label>
+                  Enter the city
+                  <input
+                    type="text"
+                    name="city"
+                    id="city"
+                    min="3"
+                    placeholder="name to get the weather..."
+                    required
+                  />
+                </label>
+              </div>
+              <div>
+                <label>
+                  Select the state
+                  <select name="state" id="state"></select>
+                </label>
+              </div>
 
-            <div>
-              <button>Get Weather</button>
-            </div>
-          </fieldset>
-        </form>
-        <p id="message"></p>
+              <div>
+                <button>Get Weather</button>
+              </div>
+            </fieldset>
+          </form>
+          <p id="message"></p>
+        </div>
       </section>
 
       <section>

@@ -1,5 +1,4 @@
 import { handlers } from "./handlers.js";
-import { effects } from "./effects.js";
 
 /*
 =========================
@@ -43,21 +42,31 @@ function performance() {
                 const { sunrise, sunset } = data.sys;
 
                 return (weatherCard.innerHTML = `
-                    <p >Weather Station Name: ${name}</p>
-                    <p class="temp">Current Temperature: <spa>${handlers().fahrenheit(temp)} <sup>o</sup>F</span></p>
-                    <p class="feels-like">Feels-like Temperature: <span>${handlers().fahrenheit(feels_like)} <sup>o</sup>F</span></p>
-                    <p class="hilo">High Temperature: <span>${handlers().fahrenheit(temp_max)}<sup>o</supF></span>  --  Low Temperature: <span>${handlers().fahrenheit(temp_min)}<sup>o</sup>F</span></p>
-                    <p class="description">${description}</p>
-                    <p class="humidity">Humidity: <span>${humidity}%</span></p>
-                    <p class="cloud-cover"><span>${all}%</span> Cloud Cover</p>
-                    <p class="sunrise">Sunrise: <span>${handlers().unixTimeToLocal(sunrise)}</span></p>
-                    <p class="sunset">Sunset: <span>${handlers().unixTimeToLocal(sunset)}</span></p>
-                    <p class="winds"> Winds coming out of the ${handlers().getWindDirection(deg)} at ${handlers().speedToMPH(speed)}mph ${gust ? `with gusts up to ${handlers().speedToMPH(gust)}mph` : ""}</p>
+                    <p class="station">Weather Station Name: ${name}</p>
+                    <p class="temp"><img src="../media/temperature.svg" alt="temp" width="65"/>Current Temperature: <span>${handlers().fahrenheit(temp)} <sup>o</sup>F</span></p>
+                    <p class="feels-like"><img src="../media/temperature.svg" alt="temp" width="65"/>Feels-like Temperature: <span>${handlers().fahrenheit(feels_like)} <sup>o</sup>F</span></p>
+                    <p class="hilo"><img src="../media/hilo.svg" alt="hi and lo temps" width="65"/>High Temperature: <span>${handlers().fahrenheit(temp_max)}<sup>o</supF></span>  <br />  Low Temperature: <span>${handlers().fahrenheit(temp_min)}<sup>o</sup>F</span></p>
+                    <p class="description"><img src="../media/clouds.svg" alt="wx description" width="65"/>${description}</p>
+                    <p class="humidity"><img src="../media/humidity.svg" alt="humidity" width="50" />Humidity: <span>${humidity}%</span></p>
+                    <p class="cloud-cover"><img src="../media/clouds.svg" alt="wx description" width="65"/><span>${all}%</span> Cloud Cover</p>
+                    <p class="sunrise"><img src="../media/sunrise.svg" alt="sunrise" width="65" />Sunrise: <span>${handlers().unixTimeToLocal(sunrise)}</span></p>
+                    <p class="sunset"><img src="../media/sunset.svg" alt="sunset" width="65" />Sunset: <span>${handlers().unixTimeToLocal(sunset)}</span></p>
+                    <p class="winds"><img src="../media/winds.svg" alt="winds" width="65" />Winds coming out of the ${handlers().getWindDirection(deg)} at ${handlers().speedToMPH(speed)}mph ${gust ? `with gusts up to ${handlers().speedToMPH(gust)}mph` : ""}</p>
               `);
               })
               .then(() => {
-                handlers().addEffects("temp", "hilo", "cloud-cover");
-                // effects().observer("#form", "translate");
+                handlers().addEffects(
+                  "station",
+                  "temp",
+                  "feels-like",
+                  "hilo",
+                  "description",
+                  "humidity",
+                  "cloud-cover",
+                  "sunrise",
+                  "sunset",
+                  "winds",
+                );
               });
 
             this.getAllWatchesAndWarnings(state.value);

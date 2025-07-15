@@ -67,6 +67,10 @@ body {
   font-family: Monotone, sans-serif;
   font-size: 3rem;
   color: var(--secondary);
+
+  ::selection {
+    background: var(--text);
+  }
 }
 
 input,
@@ -105,6 +109,10 @@ button {
 
 .translate {
   transform: translate(0, 0) !important;
+}
+
+.temp > svg {
+  fill: var(--primary);
 }
 
 @keyframes appear {

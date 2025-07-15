@@ -2,11 +2,11 @@ function effects() {
   return {
     parallax(elem, factor = 0.04) {
       if (!elem) return;
+      const element = document.querySelector(elem);
 
-      const entry = document.querySelector(elem);
       function scroller() {
         const amount = pageYOffset * factor;
-        entry.style.transform = `translateY(${amount}px)`;
+        element.style.transform = `translateY(${amount}px)`;
       }
 
       new IntersectionObserver((i) => {
@@ -15,7 +15,7 @@ function effects() {
         isIntersecting
           ? document.addEventListener("scroll", scroller)
           : document.removeEventListener("scroll", scroller);
-      }).observe(entry);
+      }).observe(element);
     },
 
     observer(elem, action, threshold = 0.1) {
