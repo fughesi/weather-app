@@ -74,6 +74,7 @@ function performance() {
           } else {
             message.textContent = `No data found for the entry ${city.value} in ${state.value}, please check the spelling and try again`;
             weatherCard.textContent = "";
+            watchesWarnings.innerHTML = "";
           }
         } catch (error) {
           console.log(error);

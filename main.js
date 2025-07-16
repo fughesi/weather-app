@@ -1,7 +1,7 @@
 import { performance } from "./utils/performance.js";
 import { effects } from "./utils/effects.js";
 
-onload = city.focus();
+onload = (city.focus(), scrollTo(0, 0));
 
 performance().getAllStateAbbreviations();
 performance().fetchTheWeather();
