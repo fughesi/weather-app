@@ -72,6 +72,7 @@ main {
   #weatherCard {
     transform: translateY(-40px);
     transition: transform 3s;
+    margin-bottom: 30rem;
 
     columns: 300px 3;
     column-gap: 2rem;

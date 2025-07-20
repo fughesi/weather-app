@@ -43,9 +43,9 @@ function performance() {
 
                 return (weatherCard.innerHTML = `
                     <p class="station">Weather Station Name: ${name}</p>
-                    <p class="temp"><img src="../media/temperature.svg" alt="temp" width="65"/>Current Temperature: <span>${handlers().fahrenheit(temp)} <sup>o</sup>F</span></p>
-                    <p class="feels-like"><img src="../media/temperature.svg" alt="temp" width="65"/>Feels-like Temperature: <span>${handlers().fahrenheit(feels_like)} <sup>o</sup>F</span></p>
-                    <p class="hilo"><img src="../media/hilo.svg" alt="hi and lo temps" width="65"/>High Temperature: <span>${handlers().fahrenheit(temp_max)}<sup>o</supF></span>  <br />  Low Temperature: <span>${handlers().fahrenheit(temp_min)}<sup>o</sup>F</span></p>
+                    <p class="temp"><img src="../media/temperature.svg" alt="temp" width="65"/>Current Temperature: <span>${handlers().fahrenheit(temp)}<sup>o</sup>F</span></p>
+                    <p class="feels-like"><img src="../media/temperature.svg" alt="temp" width="65"/>Feels-like Temperature: <span>${handlers().fahrenheit(feels_like)}<sup>o</sup>F</span></p>
+                    <p class="hilo"><img src="../media/hilo.svg" alt="hi and lo temps" width="65"/>High Temperature: <span>${handlers().fahrenheit(temp_max)}<sup>o</sup>F</span>  <br />  Low Temperature: <span>${handlers().fahrenheit(temp_min)}<sup>o</sup>F</span></p>
                     <p class="description"><img src="../media/clouds.svg" alt="wx description" width="65"/>${description}</p>
                     <p class="humidity"><img src="../media/humidity.svg" alt="humidity" width="50" />Humidity: <span>${humidity}%</span></p>
                     <p class="cloud-cover"><img src="../media/clouds.svg" alt="wx description" width="65"/><span>${all}%</span> Cloud Cover</p>
@@ -74,7 +74,7 @@ function performance() {
           } else {
             message.textContent = `No data found for the entry ${city.value} in ${state.value}, please check the spelling and try again`;
             weatherCard.textContent = "";
-            watchesWarnings.innerHTML = "";
+            watchesWarnings.textContent = "";
           }
         } catch (error) {
           console.log(error);

@@ -57,23 +57,6 @@ function effects() {
           : requestAnimationFrame(animate);
       });
     },
-
-    offset(num = 50) {
-      window.pageYOffset > num
-        ? (function () {
-            console.log("page is offset");
-          })()
-        : "";
-    },
-
-    revealDetails(elem = ".weather-statement-summary") {
-      if (!elem) return;
-      document.querySelectorAll(elem).forEach((i) => {
-        i.addEventListener("click", () => {
-          i.classList.toggle("reveal");
-        });
-      });
-    },
   };
 }
 
